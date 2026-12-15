@@ -4,6 +4,7 @@ using TMPro;
 public class Coin : MonoBehaviour
 {
     public AudioClip coin;
+    public int amount;
     public TextMeshProUGUI coinText;
 
     private void Start()
@@ -15,7 +16,7 @@ public class Coin : MonoBehaviour
         if (collision.gameObject.tag == "Player")
         {
             Player player = collision.gameObject.GetComponent<Player>();
-            player.coins += 1;
+            player.coins += amount;
             player.PlaySFX(coin, 0.4f);
             coinText.text = player.coins.ToString();
             Destroy(gameObject);

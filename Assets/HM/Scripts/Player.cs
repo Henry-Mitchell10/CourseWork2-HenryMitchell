@@ -114,6 +114,11 @@ public class Player : MonoBehaviour
                 Die();
             }
         }
+        else if (collision.gameObject.tag == "Bouncy")
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * 2f);
+
+        }
     }
 
     private IEnumerator BlinkRed()
