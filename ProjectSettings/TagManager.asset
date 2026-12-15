@@ -8,6 +8,7 @@ TagManager:
   - CoinText
   - Bouncy
   - JumpBerry
+  - Health
   layers:
   - Default
   - TransparentFX
