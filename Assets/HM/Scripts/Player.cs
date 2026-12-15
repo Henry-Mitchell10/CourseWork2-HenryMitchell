@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
 
 public class Player : MonoBehaviour
@@ -127,9 +128,10 @@ public class Player : MonoBehaviour
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
     }
 
-    public void PlaySFX(AudioClip audioClip)
+    public void PlaySFX(AudioClip audioClip, float volume = 1f)
     {
         audioSource.clip = audioClip;
+        audioSource.volume = volume;
         audioSource.Play();
     }
 }
