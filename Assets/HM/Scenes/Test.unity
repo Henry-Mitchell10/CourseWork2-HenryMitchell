@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 4160716972061538421, guid: dca0801bcc8d6fb46922c6145ece00e5, type: 3}
+      propertyPath: jumpForce
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 7609015014399384918, guid: dca0801bcc8d6fb46922c6145ece00e5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.42

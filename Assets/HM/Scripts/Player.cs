@@ -49,6 +49,18 @@ public class Player : MonoBehaviour
         float moveInput = Input.GetAxis("Horizontal");
         rb.linearVelocity = new Vector2(moveInput * moveSpeed, rb.linearVelocity.y);
 
+        if (rb.linearVelocityX !=0)
+        {
+            if (rb.linearVelocityX > 0)
+            {
+                spriteRenderer.flipX = false;
+            }
+            else
+            {
+                spriteRenderer.flipX = true;
+            }
+        }
+
         if (isGrounded)
         {
             coyoteTimeCounter = coyoteTime;
@@ -86,9 +98,24 @@ public class Player : MonoBehaviour
             }
         }
 
+
         SetAnimation(moveInput);
 
         healthImage.fillAmount = health / 100f;
+
+        if (rb.linearVelocityY < 0)
+        {
+            rb.gravityScale = 3f;
+        }
+        else
+        {
+            rb.gravityScale = 2f;
+        }
+
+        if (transform.position.y < -10)
+        {
+            Die();
+        }
     }
 
     private void FixedUpdate()
