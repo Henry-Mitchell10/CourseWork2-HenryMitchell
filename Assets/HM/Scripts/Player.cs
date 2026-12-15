@@ -13,11 +13,16 @@ public class Player : MonoBehaviour
     public LayerMask groundLayer;
     public Image healthImage;
 
+    public AudioClip jumpClip;
+    public AudioClip hurtClip;
+    public AudioClip doubleJumpClip;
+
     private Rigidbody2D rb;
     private bool isGrounded;
 
     private Animator animator;
     private SpriteRenderer spriteRenderer;
+    private AudioSource audioSource;
 
     public int extraJumpsTotal = 1;
     private int extraJumps = 0;
@@ -27,6 +32,7 @@ public class Player : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
 
         extraJumps = extraJumpsTotal;
     }
@@ -46,10 +52,13 @@ public class Player : MonoBehaviour
             if (isGrounded)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                PlaySFX(jumpClip);
             }
             else if (extraJumps > 0)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+                PlaySFX(doubleJumpClip);
+
                 extraJumps--;
             }
         }
@@ -95,6 +104,7 @@ public class Player : MonoBehaviour
         if (collision.gameObject.tag == "Damage")
         {
             health -= 25;
+            PlaySFX(hurtClip);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             StartCoroutine(BlinkRed());
 
@@ -115,5 +125,11 @@ public class Player : MonoBehaviour
     private void Die()
     {
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+
+    public void PlaySFX(AudioClip audioClip)
+    {
+        audioSource.clip = audioClip;
+        audioSource.Play();
     }
 }
